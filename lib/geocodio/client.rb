@@ -19,14 +19,14 @@ module Geocodio
     }
     HOST = 'api.geocod.io'
     BASE_PATH = '/v1.7'
-    PORT = 80
+    PORT = 443
 
     def initialize(api_key = ENV['GEOCODIO_API_KEY'])
       @api_key = api_key
     end
 
     # Geocodes one or more addresses. If one address is specified, a GET request
-    # is submitted to http://api.geocod.io/v1/geocode. Multiple addresses will
+    # is submitted to https://api.geocod.io/v1.7/geocode. Multiple addresses will
     # instead submit a POST request.
     #
     # @param [Array<String>] addresses one or more String addresses
@@ -47,7 +47,7 @@ module Geocodio
     # specified either as a comma-separated "latitude,longitude" string, or as
     # a Hash with :lat/:latitude and :lng/:longitude keys. If one pair of
     # coordinates is specified, a GET request is submitted to
-    # http://api.geocod.io/v1/reverse. Multiple pairs of coordinates will
+    # https://api.geocod.io/v1.7/reverse. Multiple pairs of coordinates will
     # instead submit a POST request.
     #
     # @param [Array<String>, Array<Hash>] coordinates one or more pairs of coordinates
@@ -65,7 +65,7 @@ module Geocodio
     end
     alias :reverse :reverse_geocode
 
-    # Sends a GET request to http://api.geocod.io/v1/parse to correctly dissect
+    # Sends a GET request to https://api.geocod.io/v1.7/parse to correctly dissect
     # an address into individual parts. As this endpoint does not do any
     # geocoding, parts missing from the passed address will be missing from the
     # result.
@@ -141,6 +141,7 @@ module Geocodio
           req.body = options[:body] ? JSON.dump(options[:body]) : ''
         end     
         http = Net::HTTP.new HOST, PORT
+        http.use_ssl = true
         http.read_timeout = options[:timeout] if options[:timeout]
         res  = http.start { http.request(req) }
 
